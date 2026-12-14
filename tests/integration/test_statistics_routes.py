@@ -128,3 +128,72 @@ def test_statistics_after_delete(client_and_db):
     assert response.status_code == 200
     assert response.json()["total_calculations"] == 0
     assert response.json()["average_result"] is None
+
+def test_unauthorized_statistics(client_and_db):
+    client, db = client_and_db
+
+    response = client.get("/calculations/statistics")
+
+    assert response.status_code == 401
+
+
+def test_statistics_invalid_token(client_and_db):
+    client, db = client_and_db
+
+    response = client.get(
+        "/calculations/statistics",
+        headers={"Authorization": "Bearer invalid-token"},
+    )
+
+    assert response.status_code == 401
+
+
+def test_statistics_user_isolation(client_and_db):
+    client, db = client_and_db
+
+    user1 = register_and_login(client)
+    user2 = register_and_login(client)
+
+    response = client.post(
+        "/calculations",
+        json={"a": 10, "b": 5, "type": "add"},
+        headers=user1,
+    )
+
+    assert response.status_code == 201
+
+    response = client.post(
+        "/calculations",
+        json={"a": 20, "b": 5, "type": "multiply"},
+        headers=user2,
+    )
+
+    assert response.status_code == 201
+
+    response = client.get(
+        "/calculations/statistics",
+        headers=user1,
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["total_calculations"] == 1
+    assert data["average_result"] == 15
+    assert data["operation_counts"]["add"] == 1
+    assert data["operation_counts"]["multiply"] == 0
+
+    response = client.get(
+        "/calculations/statistics",
+        headers=user2,
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["total_calculations"] == 1
+    assert data["average_result"] == 100
+    assert data["operation_counts"]["add"] == 0
+    assert data["operation_counts"]["multiply"] == 1

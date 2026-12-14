@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculation Dashboard</title>
+   
 
     <style>
         body {
@@ -49,6 +50,83 @@
         #message {
             font-weight: bold;
         }
+        
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .stat-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .stat-card p {
+            font-size: 26px;
+            font-weight: bold;
+            color: #1e293b;
+            margin: 12px 0 0;
+            overflow-wrap: anywhere;
+        }
+
+        .operation-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .operation-breakdown p {
+            background: #f8fafc;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 0;
+            color: #475569;
+        }
+
+        .operation-breakdown span {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        #stats-status {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card p {
+                font-size: 20px;
+            }
+        }
+
+
+        
     </style>
 </head>
 

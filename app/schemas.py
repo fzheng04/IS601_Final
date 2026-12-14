@@ -68,3 +68,10 @@ class EmailLogin(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+class CalculationStatistics(BaseModel):
+    total_calculations: int
+    average_result: float | None
+    operation_counts: dict[str, int]
+    most_used_operation: str | None
+    unique_operations: int

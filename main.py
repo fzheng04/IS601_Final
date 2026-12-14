@@ -1,5 +1,6 @@
 # main.py
-
+from app.statistics import calculate_statistics
+from app.schemas import CalculationStatistics
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.templating import Jinja2Templates
@@ -276,6 +277,23 @@ def browse_calculations(
     return db.query(Calculation).filter(
         Calculation.user_id == current_user.id
     ).order_by(Calculation.id).all()
+
+
+
+@app.get(
+    "/calculations/statistics",
+    response_model=CalculationStatistics,
+)
+def get_calculation_statistics(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    calculations = db.query(Calculation).filter(
+        Calculation.user_id == current_user.id
+    ).all()
+
+    return calculate_statistics(calculations)
+
 
 @app.get("/calculations/{id}", response_model=CalculationRead)
 def read_calculation(

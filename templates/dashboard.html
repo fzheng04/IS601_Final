@@ -375,6 +375,7 @@
                     actions.append(viewButton, editButton, deleteButton);
                     list.appendChild(row);
                 }
+                await loadStatistics();
             } catch (error) {
                 showMessage(error.message);
             }
@@ -537,7 +538,6 @@
             try {
                 await loadUser();
                 await browseCalculations();
-                await loadStatistics();
             } catch (error) {
                 showMessage(error.message);
             }

@@ -291,6 +291,46 @@
                 "Welcome, " + user.username;
         }
 
+        // STATISTICS
+        async function loadStatistics() {
+            const status = document.getElementById("stats-status");
+
+            try {
+                const stats = await apiRequest("/calculations/statistics");
+
+                document.getElementById("stats-total").textContent =
+                    stats.total_calculations;
+
+                document.getElementById("stats-average").textContent =
+                    stats.average_result === null
+                        ? "N/A"
+                        : stats.average_result.toFixed(2);
+
+                document.getElementById("stats-most-used").textContent =
+                    stats.most_used_operation || "N/A";
+
+                document.getElementById("stats-unique").textContent =
+                    stats.unique_operations;
+
+                for (const operation of [
+                    "add", "subtract", "multiply", "divide"
+                ]) {
+                    document.getElementById(
+                        "stats-" + operation
+                    ).textContent = stats.operation_counts[operation];
+                }
+
+                status.textContent =
+                    stats.total_calculations === 0
+                        ? "No calculations yet."
+                        : "";
+
+            } catch (error) {
+                status.textContent = "Unable to load statistics.";
+            }
+        }
+        
+        
         // BROWSE
         async function browseCalculations() {
             try {
@@ -497,6 +537,7 @@
             try {
                 await loadUser();
                 await browseCalculations();
+                await loadStatistics();
             } catch (error) {
                 showMessage(error.message);
             }
